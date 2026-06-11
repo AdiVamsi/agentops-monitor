@@ -1,0 +1,8 @@
+# Core runtime — everything needed to run the API, dashboard, and tests offline.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+httpx>=0.27          # used by FastAPI's TestClient and as an HTTP client
+streamlit>=1.33
+pandas>=2.0
+pytest>=8.0

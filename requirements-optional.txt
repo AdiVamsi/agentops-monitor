@@ -1,0 +1,4 @@
+# Optional extras — NONE are required to run the project offline.
+# Install only if you want to call a real (free-tier) provider.
+openai>=1.30          # OpenAI-compatible client for Groq / Featherless
+python-dotenv>=1.0    # auto-load a .env file if you prefer that to exporting vars

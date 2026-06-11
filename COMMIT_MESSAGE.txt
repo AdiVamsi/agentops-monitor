@@ -1,0 +1,31 @@
+feat: AgentOps Monitor — self-hosted LLM observability, cost tracking & guardrails
+
+Production-quality MLOps backend that instruments any LLM call or agent step and
+turns it into trace spans (latency, tokens, cost, errors), aggregated metrics
+(p50/p95/p99, spend, error rate), Prometheus output, alerts, and a pre-request
+budget guardrail. Runs fully offline with a deterministic mock LLM and zero keys.
+
+Core:
+- instrument.py  Tracer + @observe; contextvars trace-tree nesting; error capture
+- store.py       append-only JSONL store + in-memory query index (replay on boot)
+- aggregator.py  hand-written, unit-tested percentiles; group-by model/provider
+- alerts.py      budget/latency-SLO/error-rate alerts + budget circuit-breaker
+- providers.py   provider switching (mock/groq/featherless) + graceful fallback
+- pricing.py     editable per-model cost model (illustrative rates)
+- prometheus.py  Prometheus exposition rendering (no client dep)
+- api.py         FastAPI app factory: ingest/query/metrics/alerts/guardrail,
+                 /metrics, plus liveness (/health) and readiness (/healthz)
+
+Surfaces:
+- app/dashboard.py        Streamlit KPIs, spend/latency charts, alerts, traces
+- scripts/seed_traces.py  realistic synthetic trace generator
+- scripts/run_demo_agent.py  offline instrumented 3-step agent (nested spans)
+
+Ops:
+- Dockerfile + docker-compose.yml, Makefile, .env.example (all optional)
+- 44 passing pytest tests (pricing, store, aggregation, alerts, instrumentation,
+  provider fallback, full API)
+
+Tracks: (G) MLOps/Deployment primary, (A) Agent Orchestration secondary.
+
+License: MIT © Aady (Adi Vamshi Sai Maddirala)

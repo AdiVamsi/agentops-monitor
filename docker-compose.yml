@@ -1,0 +1,29 @@
+# Runs the API and the Streamlit dashboard side by side, sharing the trace store.
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      AGENTOPS_DATA_PATH: /app/data/traces.jsonl
+      AGENTOPS_PROVIDER: mock           # offline by default; set groq/featherless + a key to switch
+      AGENTOPS_DAILY_BUDGET_USD: "5.0"
+    volumes:
+      - ./data:/app/data                # persist traces across restarts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz').status==200 else 1)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "app/dashboard.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    ports:
+      - "8501:8501"
+    environment:
+      AGENTOPS_DATA_PATH: /app/data/traces.jsonl
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - api
